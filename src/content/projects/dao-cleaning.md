@@ -1,6 +1,10 @@
 ---
 name: 'Site vitrine — Entreprise de nettoyage DAO Cleaning'
 description: "Site vitrine pour une entreprise de nettoyage à Paris et en petite couronne : bureaux, restaurants, copropriétés, locations courte durée et fins de chantier."
+role: "Conception du parcours de devis et développement du site."
+context: "Entreprise de nettoyage à Paris et en petite couronne, qui adresse des publics aux attentes très différentes."
+stack: ['Next.js', 'Formulaire de devis', 'Référencement local']
+links: [{ label: 'Voir le site', href: 'https://www.daocleaning.fr' }]
 tags: ['Sites Clients', 'Développement Full Stack']
 image: '../../assets/projects/dao-cleaning.png'
 link: 'https://www.daocleaning.fr'

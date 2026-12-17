@@ -1,6 +1,10 @@
 ---
 name: "Plateforme de gestion d'auto-école — B2D Conduite"
 description: "Site vitrine et plateforme de gestion pour une auto-école certifiée Qualiopi : 7 formations, inscription en ligne, espaces élève, moniteur et administrateur."
+role: "Conception et développement du site vitrine et des trois espaces authentifiés, jusqu'aux tests end-to-end."
+context: "Auto-école certifiée Qualiopi à Montigny-lès-Cormeilles, dont les élèves devaient téléphoner pour connaître formations et tarifs."
+stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma ORM', 'MySQL', 'AWS S3', 'API Claude', 'Playwright', 'GitHub Actions']
+links: [{ label: 'Voir le site', href: 'https://b2-d-conduite-auto-ecole-tihj.vercel.app' }]
 tags: ['Sites Clients', 'Développement Full Stack', 'Intelligence Artificielle']
 image: '../../assets/projects/b2d-conduite.png'
 link: 'https://b2-d-conduite-auto-ecole-tihj.vercel.app'

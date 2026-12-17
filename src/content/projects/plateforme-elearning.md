@@ -1,6 +1,10 @@
 ---
 name: 'Plateforme e-learning universitaire'
 description: "Plateforme Java Spring Boot pour trois profils d'utilisateurs : cours, devoirs, notes, présence, justificatifs d'absence, badges et messagerie."
+image: '../../assets/projects/plateforme-elearning.jpg'
+role: "Analyse des besoins, conception des parcours et développement de l'application."
+context: "Plateforme e-learning universitaire couvrant le quotidien de trois profils d'utilisateurs."
+stack: ['Java', 'Spring Boot', 'Spring Security', 'Thymeleaf', 'MySQL', 'AWS S3', 'Docker', 'GitHub Actions']
 tags: ['Développement Full Stack', 'Business Analysis']
 startDate: '2025-12-01'
 endDate: '2026-06-30'

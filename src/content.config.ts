@@ -10,6 +10,13 @@ const projects = defineCollection({
       tags: z.array(z.string()),
       image: image().optional(),
       link: z.string().url().optional(),
+      /** Fiche projet affichée en tête de page. */
+      role: z.string().optional(),
+      context: z.string().optional(),
+      stack: z.array(z.string()).optional(),
+      links: z
+        .array(z.object({ label: z.string(), href: z.string().url() }))
+        .optional(),
       startDate: z.coerce.date().optional(),
       endDate: z.coerce.date().optional(),
     }),
