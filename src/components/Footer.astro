@@ -48,13 +48,13 @@ const capabilities = [
       <!-- Navigation -->
       <nav aria-label="Navigation du pied de page">
         <h2 class="kicker">Navigation</h2>
-        <ul class="mt-5 space-y-3">
+        <ul class="mt-2">
           {
             NAV_LINKS.map((link) => (
               <li>
                 <a
                   href={link.href}
-                  class="text-muted-foreground hover:text-primary link-underline text-sm capitalize transition-colors"
+                  class="text-muted-foreground hover:text-primary link-underline inline-flex min-h-11 items-center text-sm capitalize transition-colors"
                 >
                   {link.label}
                 </a>
@@ -67,7 +67,7 @@ const capabilities = [
       <!-- Contact -->
       <div>
         <h2 class="kicker">Contact</h2>
-        <ul class="mt-5 space-y-3">
+        <ul class="mt-2">
           {
             SOCIAL_LINKS.map((social) => (
               <li>
@@ -75,7 +75,7 @@ const capabilities = [
                   href={social.href}
                   target={social.href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  class="group flex items-baseline justify-between gap-3 text-sm"
+                  class="group flex min-h-11 items-center justify-between gap-3 text-sm"
                 >
                   <span class="text-muted-foreground group-hover:text-primary link-underline transition-colors">
                     {social.label}

@@ -1,6 +1,10 @@
 ---
 name: 'E-shop éditorial — Marque de mode Maïvana'
 description: "Boutique en ligne pensée comme un magazine pour une jeune marque de mode lançant une capsule courte : deux pièces, deux coupes, quatre tailles."
+role: "Conception et développement complets de la boutique, de la direction éditoriale au panier."
+context: "Lancement d'une capsule courte par une jeune marque de mode : deux pièces, deux coupes, quatre tailles."
+stack: ['Next.js', 'Catalogue éditorial', 'Panier en ligne']
+links: [{ label: 'Voir le site', href: 'https://maivana-boutique.vercel.app' }]
 tags: ['Sites Clients', 'Développement Full Stack']
 image: '../../assets/projects/maivana-boutique.png'
 link: 'https://maivana-boutique.vercel.app'

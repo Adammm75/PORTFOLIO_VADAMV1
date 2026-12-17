@@ -2,7 +2,7 @@
 name: 'Projet Golem.ai - IXI Groupe'
 description: "Déploiement et gestion de projet pour l'intégration de Golem.ai InboxCare - IA neuro-symbolique pour automatiser le traitement des emails clients."
 tags: ['Gestions de Projets']
-image: '../../assets/projects/image-representative-projet-golem.png'
+image: '../../assets/projects/projet-golem-ai.jpg'
 startDate: '2024-01-15'
 endDate: '2024-08-30'
 ---

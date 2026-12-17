@@ -65,7 +65,7 @@ export const parcours: {
       title: "Fondateur - Code&Go",
       company: "Code&Go",
       period: "Depuis 2022",
-      location: "Paris, Île-de-France",
+      location: "Île-de-France",
       isCurrent: true,
       achievements: [
         "Création de mon activité de développement : sites internet, automatisations IA et applications mobiles pour des commerces et des TPE.",
@@ -73,6 +73,7 @@ export const parcours: {
         "Automatisations et intégrations d'API pour réduire les tâches manuelles des clients : devis en ligne, prise de rendez-vous, comptes rendus générés par IA.",
         "Accompagnement de bout en bout : recueil du besoin, conception, développement, mise en ligne, référencement local et suivi."
       ],
+      logo: "/static/logo-code-and-go.png",
       links: [
         { label: "codeandgo.fr", href: "https://codeandgo.fr/" },
         { label: "LinkedIn", href: "https://www.linkedin.com/company/147021325/" }

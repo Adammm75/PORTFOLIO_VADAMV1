@@ -13,7 +13,7 @@ export const SITE: Site = {
   author: 'Mekkiou Adam',
   locale: 'fr_FR',
   lang: 'fr',
-  location: 'Paris, Île-de-France',
+  location: 'Île-de-France',
   email: 'adam.mekkiou@outlook.fr',
 }
 
@@ -105,7 +105,7 @@ export const FACTS: { value: string; label: string }[] = [
   { value: 'Master MIAGE', label: 'SI fiables & intelligence des données' },
   { value: '2 ans', label: "d'alternance — IXI Groupe, La Française" },
   { value: 'CDI', label: 'disponible à partir de fin juin 2027' },
-  { value: 'Paris 19e', label: 'Île-de-France · sur site & remote' },
+  { value: 'Île-de-France', label: 'sur site & en télétravail' },
 ]
 
 export const EXPERTISE_AREAS: string[] = [

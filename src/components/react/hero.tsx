@@ -86,7 +86,7 @@ function Portrait() {
       onMouseMove={handleMove}
       onMouseLeave={reset}
       style={{ perspective: 1000 }}
-      className="relative mx-auto w-[min(20rem,72vw)] lg:w-[min(24rem,32vw)]"
+      className="relative mx-auto w-[min(20rem,66vw)] lg:w-[min(24rem,32vw)]"
     >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
@@ -95,7 +95,7 @@ function Portrait() {
         {/* Rotating dashed orbit */}
         <motion.div
           aria-hidden="true"
-          className="border-accent-line absolute -inset-6 rounded-full border border-dashed"
+          className="border-accent-line absolute -inset-3 rounded-full border border-dashed sm:-inset-6"
           animate={reduced ? undefined : { rotate: 360 }}
           transition={{ duration: 46, repeat: Infinity, ease: 'linear' }}
         />
@@ -240,7 +240,7 @@ function HeroContent() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.9 }}
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2"
+            className="mt-4 flex flex-wrap items-center gap-x-6"
           >
             {SOCIAL_LINKS.map((social) => (
               <li key={social.label}>
@@ -248,7 +248,7 @@ function HeroContent() {
                   href={social.href}
                   target={social.href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary link-underline font-mono text-xs tracking-[0.12em] uppercase transition-colors"
+                  className="text-muted-foreground hover:text-primary link-underline inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs tracking-[0.12em] uppercase transition-colors"
                 >
                   {social.label}
                 </a>

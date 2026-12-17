@@ -126,7 +126,7 @@ function NavbarContent() {
               <span className="font-display text-[0.95rem] tracking-tight">
                 {SITE.title}
               </span>
-              <span className="text-muted-foreground font-mono text-[0.6rem] tracking-[0.18em] uppercase">
+              <span className="text-muted-foreground font-mono text-[0.68rem] tracking-[0.14em] uppercase">
                 {SITE.role}
               </span>
             </span>

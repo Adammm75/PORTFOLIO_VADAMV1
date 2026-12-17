@@ -129,7 +129,7 @@ function ExpandButton({
       type="button"
       onClick={onClick}
       aria-expanded={expanded}
-      className="text-primary hover:text-foreground mt-5 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+      className="text-primary hover:text-foreground mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium transition-colors"
     >
       {expanded ? labels[1] : labels[0]}
       <ChevronDown
@@ -322,7 +322,7 @@ function ParcoursContent() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(event) => event.stopPropagation()}
-                              className="text-muted-foreground hover:text-primary link-underline mt-5 inline-flex items-center gap-1.5 text-sm transition-colors"
+                              className="text-muted-foreground hover:text-primary link-underline mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors"
                             >
                               <ExternalLink className="size-3.5" />
                               {entry.label}
@@ -399,7 +399,7 @@ function ParcoursContent() {
                               href={item.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-muted-foreground hover:text-primary link-underline mt-5 inline-flex items-center gap-1.5 text-sm transition-colors"
+                              className="text-muted-foreground hover:text-primary link-underline mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors"
                             >
                               <ExternalLink className="size-3.5" />
                               Formation officielle

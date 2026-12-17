@@ -114,7 +114,7 @@ const linkedin = SOCIAL_LINKS.find((social) => social.label === 'LinkedIn')
           <h3 class="kicker">Écrire directement</h3>
           <a
             href={`mailto:${SITE.email}`}
-            class="group mt-3 flex items-center gap-2 text-lg break-all"
+            class="group mt-2 flex min-h-11 items-center gap-2 text-lg break-all"
           >
             <Mail className="text-primary size-4 shrink-0" />
             <span class="link-underline">{SITE.email}</span>
@@ -125,7 +125,7 @@ const linkedin = SOCIAL_LINKS.find((social) => social.label === 'LinkedIn')
                 href={linkedin.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-muted-foreground hover:text-primary link-underline mt-3 inline-flex items-center gap-2 text-sm transition-colors"
+                class="text-muted-foreground hover:text-primary link-underline mt-1 inline-flex min-h-11 items-center gap-2 text-sm transition-colors"
               >
                 <ArrowUpRight className="size-4" />
                 Me contacter sur LinkedIn

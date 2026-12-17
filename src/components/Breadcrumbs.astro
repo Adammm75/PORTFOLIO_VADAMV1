@@ -17,7 +17,7 @@ const { items } = Astro.props
 <nav aria-label="Fil d'Ariane" class="mb-10">
   <ol class="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.68rem] tracking-[0.12em] uppercase">
     <li>
-      <a href="/" class="hover:text-primary link-underline transition-colors">
+      <a href="/" class="hover:text-primary link-underline inline-flex min-h-9 items-center transition-colors">
         Accueil
       </a>
     </li>
@@ -36,7 +36,7 @@ const { items } = Astro.props
             ) : (
               <a
                 href={item.href}
-                class="hover:text-primary link-underline transition-colors"
+                class="hover:text-primary link-underline inline-flex min-h-9 items-center transition-colors"
               >
                 {item.label}
               </a>

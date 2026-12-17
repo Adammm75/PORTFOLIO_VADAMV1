@@ -1,6 +1,10 @@
 ---
 name: 'Site & boutique en ligne — Torréfacteur BAAK Café'
 description: "Site vitrine et boutique pour un torréfacteur parisien installé depuis 2009, qui fournit bars, restaurants et hôtels et vend aussi ses cafés aux particuliers."
+role: "Conception et développement du site vitrine et de la boutique, dont la bascule Pro / Particulier."
+context: "Torréfacteur parisien installé depuis 2009, qui vend à la fois aux professionnels et aux particuliers."
+stack: ['Next.js', 'Boutique en ligne', 'Référencement local']
+links: [{ label: 'Voir le site', href: 'https://baak-cafe-site-internet.vercel.app' }]
 tags: ['Sites Clients', 'Développement Full Stack']
 image: '../../assets/projects/baak-cafe.png'
 link: 'https://baak-cafe-site-internet.vercel.app'

@@ -25,6 +25,14 @@ const { project, previous, next } = Astro.props
 const { Content, headings } = await render(project)
 
 const { name, description, tags, image, link, startDate, endDate } = project.data
+const { role, context, stack, links } = project.data
+
+// La fiche ne s'affiche que si elle a de quoi se remplir.
+const allLinks = [
+  ...(link ? [{ label: 'Code source', href: link }] : []),
+  ...(links ?? []),
+]
+const hasFactSheet = Boolean(context || role || stack?.length || allLinks.length)
 
 const period = [startDate && formatMonth(startDate), endDate && formatMonth(endDate)]
   .filter(Boolean)
@@ -104,26 +112,69 @@ const structuredData = {
       </div>
 
       <div class="border-border text-muted-foreground mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6 text-sm">
-        <span class="inline-flex items-center gap-1.5">
+        <span class="inline-flex min-h-11 items-center gap-1.5">
           <Clock className="size-4" />
           {readingTime(project.body ?? '')}
         </span>
         {
-          link && (
+          allLinks.map((entry) => (
             <a
-              href={link}
+              href={entry.href}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor-label="code"
-              class="text-primary hover:text-foreground link-underline inline-flex items-center gap-1.5 font-medium transition-colors"
+              data-cursor-label="ouvrir"
+              class="text-primary hover:text-foreground link-underline inline-flex min-h-11 items-center gap-1.5 font-medium transition-colors"
             >
               <ArrowUpRight className="size-4" />
-              Voir le dépôt du projet
+              {entry.label}
             </a>
-          )
+          ))
         }
       </div>
     </header>
+
+    {
+      hasFactSheet && (
+        <aside
+          class="panel mx-auto mt-10 max-w-3xl p-6 sm:p-7"
+          aria-label="Fiche du projet"
+          data-reveal
+        >
+          <dl class="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+            {context && (
+              <div class="sm:col-span-2">
+                <dt class="kicker">Contexte</dt>
+                <dd class="mt-2 text-sm leading-relaxed">{context}</dd>
+              </div>
+            )}
+            {role && (
+              <div>
+                <dt class="kicker">Mon rôle</dt>
+                <dd class="mt-2 text-sm leading-relaxed">{role}</dd>
+              </div>
+            )}
+            {period && (
+              <div>
+                <dt class="kicker">Période</dt>
+                <dd class="mt-2 text-sm leading-relaxed">{period}</dd>
+              </div>
+            )}
+            {stack && stack.length > 0 && (
+              <div class="sm:col-span-2">
+                <dt class="kicker">Stack</dt>
+                <dd class="mt-3 flex flex-wrap gap-2">
+                  {stack.map((item) => (
+                    <span class="border-border bg-background/50 text-muted-foreground rounded-full border px-3 py-1.5 font-mono text-[0.7rem]">
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </aside>
+      )
+    }
 
     {
       image && (
