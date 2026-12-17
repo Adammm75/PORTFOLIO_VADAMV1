@@ -19,8 +19,71 @@ export type ProjectCard = {
   name: string
   description: string
   tags: string[]
-  image: { src: string; width: number; height: number }
+  /** Null when the project has no screenshot: a cover is generated instead. */
+  image: { src: string; width: number; height: number } | null
   year: string
+}
+
+/**
+ * Stand-in cover for projects without a screenshot. The accent is derived
+ * from the project id, so each card keeps a stable identity of its own
+ * instead of every generated cover looking the same.
+ */
+function GeneratedCover({ project }: { project: ProjectCard }) {
+  // A small hash of the id drives every parameter, so each generated cover is
+  // stable for its project yet visibly different from its neighbours.
+  let hash = 0
+  for (const char of project.id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
+
+  const accent = ['var(--primary)', 'var(--plasma)', 'var(--ember)'][hash % 3]
+  const angle = 100 + (hash % 7) * 16
+  const cx = 70 + ((hash >> 3) % 70)
+  const cy = 16 + ((hash >> 6) % 44)
+
+  // Six points stepping across the card, their height driven by the hash.
+  const points = Array.from({ length: 6 }, (_, i) => {
+    const x = 10 + i * 28
+    const y = 30 + (((hash >> (i * 3)) % 9) * 6)
+    return [x, y] as const
+  })
+  const path = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative size-full overflow-hidden"
+      style={{
+        background: `linear-gradient(${angle}deg, color-mix(in oklab, ${accent} 22%, var(--card)), var(--card) 68%)`,
+      }}
+    >
+      <div
+        className="absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)',
+          backgroundSize: '2.25rem 2.25rem',
+        }}
+      />
+      <svg
+        viewBox="0 0 160 100"
+        preserveAspectRatio="none"
+        className="absolute inset-0 size-full"
+        fill="none"
+        style={{ color: accent }}
+      >
+        <circle cx={cx} cy={cy} r="24" stroke="currentColor" strokeWidth="0.6" opacity="0.5" />
+        <circle cx={cx} cy={cy} r="40" stroke="currentColor" strokeWidth="0.4" opacity="0.26" />
+        <circle cx={cx} cy={cy} r="58" stroke="currentColor" strokeWidth="0.3" opacity="0.14" />
+        <path d={path} stroke="currentColor" strokeWidth="1.1" opacity="0.7" />
+        {points.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" fill="currentColor" opacity="0.85" />
+        ))}
+      </svg>
+      <span className="text-muted-foreground absolute bottom-4 left-4 font-mono text-[0.6rem] tracking-[0.2em] uppercase">
+        {project.tags[0] ?? 'Projet'}
+      </span>
+    </div>
+  )
 }
 
 function Card({
@@ -52,15 +115,21 @@ function Card({
         className="panel panel-hover spotlight group flex h-full flex-col overflow-hidden"
       >
         <div className="relative aspect-[16/10] overflow-hidden">
-          <img
-            src={project.image.src}
-            width={project.image.width}
-            height={project.image.height}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
-          />
+          {project.image ? (
+            <img
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+            />
+          ) : (
+            <div className="size-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]">
+              <GeneratedCover project={project} />
+            </div>
+          )}
           <div
             aria-hidden="true"
             className="absolute inset-0 transition-opacity duration-500 group-hover:opacity-70"

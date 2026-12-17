@@ -1,7 +1,7 @@
 import { EASE, useSpotlight } from '@/components/react/motion-primitives'
 import { cn } from '@/lib/utils'
 import { motion, MotionConfig } from 'framer-motion'
-import { Bot, Brain, Code, Database, FolderOpen } from 'lucide-react'
+import { Boxes, Code, Database, LineChart, Workflow } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 type Area = {
@@ -17,48 +17,43 @@ type Area = {
 const EXPERTISE: Area[] = [
   {
     id: 1,
-    title: 'Intelligence Artificielle',
-    icon: Brain,
-    description: 'Machine Learning, Deep Learning, NLP, Computer Vision',
-    skills: [
-      'TensorFlow',
-      'PyTorch',
-      'Scikit-learn',
-      'OpenAI API',
-      'Computer Vision',
-    ],
+    title: 'Développement Full-Stack',
+    icon: Code,
+    description:
+      "Applications web complètes, de l'analyse des besoins jusqu'au déploiement.",
+    skills: ['Java / Spring Boot', 'React / Next.js', 'TypeScript', 'Symfony', 'Prisma / MySQL'],
     span: 'lg:col-span-3',
   },
   {
     id: 2,
-    title: 'Développement Full Stack',
-    icon: Code,
-    description: 'Applications web complètes, frontend et backend',
-    skills: ['React', 'Node.js', 'Python', 'JavaScript', 'TypeScript'],
+    title: 'Data Engineering',
+    icon: Database,
+    description: 'Pipelines batch et temps réel, data lakes et entrepôts de données.',
+    skills: ['Apache Kafka', 'Databricks / PySpark', 'DuckDB', 'ETL Pentaho', 'Architecture médaillon'],
     span: 'lg:col-span-3',
   },
   {
     id: 3,
-    title: 'Automatisation RPA & API',
-    icon: Bot,
-    description: "Automatisation des processus et intégration d'APIs",
-    skills: ['UiPath', 'Selenium', 'REST APIs', 'Postman', 'Automation'],
+    title: 'Business Intelligence',
+    icon: LineChart,
+    description: 'Modélisation décisionnelle et tableaux de bord qui servent la décision.',
+    skills: ['Power BI', 'DAX', 'Schéma en étoile', 'OLAP', 'Tableau'],
     span: 'lg:col-span-2',
   },
   {
     id: 4,
-    title: 'Gestion de Projets',
-    icon: FolderOpen,
-    description: 'Gestion agile, méthodologies et outils de projet',
-    skills: ['Agile', 'Scrum', 'Jira', 'Git', 'DevOps'],
+    title: 'Analyse fonctionnelle',
+    icon: Boxes,
+    description: "Recueil des besoins, cadrage et pilotage jusqu'à la recette.",
+    skills: ['User stories', 'BPMN / UML', 'MoSCoW', 'Jira / Confluence', 'UAT'],
     span: 'lg:col-span-2',
   },
   {
     id: 5,
-    title: 'Data Science',
-    icon: Database,
-    description: 'Analyse de données, visualisation et statistiques',
-    skills: ['Pandas', 'NumPy', 'Matplotlib', 'SQL', 'Power BI'],
+    title: 'Automatisation & IA',
+    icon: Workflow,
+    description: "Workflows métiers automatisés et intégration d'API LLM.",
+    skills: ['n8n', 'Power Automate', 'API Claude', 'Prompt engineering', 'Python'],
     span: 'lg:col-span-2',
   },
 ]
