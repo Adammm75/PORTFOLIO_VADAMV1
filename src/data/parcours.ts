@@ -12,6 +12,8 @@ export type Experience = {
   isCurrent: boolean
   achievements: string[]
   logo?: string
+  /** Site, réseaux sociaux… affichés sous la fiche. */
+  links?: { label: string; href: string }[]
 }
 
 export type Education = {
@@ -55,6 +57,25 @@ export const parcours: {
         "Benchmark FinTech : collecte et structuration des données de veille, synthèses et recommandations présentées en comité (métiers, IT, direction).",
         "Cartographie et modélisation des processus métiers (BPMN), puis automatisation des workflows en Python, Power Automate et n8n pour réduire les tâches manuelles.",
         "Recette fonctionnelle : cahier de recette, cas de test et recette utilisateur (UAT) menée avec les métiers."
+      ],
+      logo: "/static/logo-la-francaise.png"
+    },
+    {
+      id: 4,
+      title: "Fondateur - Code&Go",
+      company: "Code&Go",
+      period: "Depuis 2022",
+      location: "Paris, Île-de-France",
+      isCurrent: true,
+      achievements: [
+        "Création de mon activité de développement : sites internet, automatisations IA et applications mobiles pour des commerces et des TPE.",
+        "Sites e-commerce, vitrines et plateformes de réservation livrés clés en main (Maïvana, BAAK Café, DAO Cleaning, B2D Conduite).",
+        "Automatisations et intégrations d'API pour réduire les tâches manuelles des clients : devis en ligne, prise de rendez-vous, comptes rendus générés par IA.",
+        "Accompagnement de bout en bout : recueil du besoin, conception, développement, mise en ligne, référencement local et suivi."
+      ],
+      links: [
+        { label: "codeandgo.fr", href: "https://codeandgo.fr/" },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/147021325/" }
       ]
     },
     {
@@ -130,8 +151,7 @@ export const parcours: {
       title: "Agents IA, API et LLM avec n8n",
       organization: "Udemy",
       type: "IA & automatisation",
-      link: "https://www.udemy.com/certificate/UC-c3864151-7969-4e4a-83d8-ebd6e17c4739/",
-      logo: "https://www.udemy.com/staticx/udemy/images/v7/logo-udemy.svg"
+      link: "https://www.udemy.com/certificate/UC-c3864151-7969-4e4a-83d8-ebd6e17c4739/"
     },
     {
       id: 2,
@@ -145,7 +165,8 @@ export const parcours: {
       id: 3,
       title: "SecNumacadémie",
       organization: "ANSSI",
-      type: "Cybersécurité"
+      type: "Cybersécurité",
+      logo: "/static/logo-anssi.png"
     },
     {
       id: 4,
@@ -158,7 +179,8 @@ export const parcours: {
       id: 5,
       title: "MOOC RGPD",
       organization: "CNIL",
-      type: "Conformité & RGPD"
+      type: "Conformité & RGPD",
+      logo: "/static/logo-cnil.png"
     }
   ]
 }

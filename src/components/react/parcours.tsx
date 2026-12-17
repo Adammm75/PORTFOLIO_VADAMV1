@@ -306,14 +306,29 @@ function ParcoursContent() {
                           </ul>
                         </Collapsible>
 
-                        <ExpandButton
-                          expanded={open}
-                          onClick={() => toggle(key)}
-                          labels={[
-                            `Voir les ${item.achievements.length} missions`,
-                            'Réduire',
-                          ]}
-                        />
+                        <div className="flex flex-wrap items-center gap-x-6">
+                          <ExpandButton
+                            expanded={open}
+                            onClick={() => toggle(key)}
+                            labels={[
+                              `Voir les ${item.achievements.length} missions`,
+                              'Réduire',
+                            ]}
+                          />
+                          {item.links?.map((entry) => (
+                            <a
+                              key={entry.href}
+                              href={entry.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(event) => event.stopPropagation()}
+                              className="text-muted-foreground hover:text-primary link-underline mt-5 inline-flex items-center gap-1.5 text-sm transition-colors"
+                            >
+                              <ExternalLink className="size-3.5" />
+                              {entry.label}
+                            </a>
+                          ))}
+                        </div>
                       </article>
                     </TimelineItem>
                   )
