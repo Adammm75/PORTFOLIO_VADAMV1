@@ -125,18 +125,22 @@ const structuredData = {
       </div>
     </header>
 
-    <figure class="mt-12" data-reveal>
-      <Image
-        src={image}
-        alt={`Aperçu du projet ${name}`}
-        widths={[640, 960, 1440]}
-        sizes="(min-width: 1280px) 1200px, 100vw"
-        format="webp"
-        quality={80}
-        loading="eager"
-        class="border-border max-h-[70vh] w-full rounded-2xl border object-cover"
-      />
-    </figure>
+    {
+      image && (
+        <figure class="mt-12" data-reveal>
+          <Image
+            src={image}
+            alt={`Aperçu du projet ${name}`}
+            widths={[640, 960, 1440]}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            format="webp"
+            quality={80}
+            loading="eager"
+            class="border-border max-h-[70vh] w-full rounded-2xl border object-cover"
+          />
+        </figure>
+      )
+    }
 
     <div class="mt-16 grid gap-12 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-16">
       <aside

@@ -15,11 +15,11 @@ import { ArrowDown, ArrowUpRight, Download, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 const ORBIT_CHIPS = [
-  { label: 'LLM · RAG', top: '4%', left: '-14%', delay: 0 },
-  { label: 'Python', top: '46%', left: '-22%', delay: 0.6 },
-  { label: 'n8n · RPA', top: '84%', left: '4%', delay: 1.2 },
-  { label: 'Power BI', top: '18%', left: '86%', delay: 0.9 },
-  { label: 'Machine Learning', top: '70%', left: '78%', delay: 0.3 },
+  { label: 'Spring Boot', top: '4%', left: '-16%', delay: 0 },
+  { label: 'Next.js', top: '46%', left: '-22%', delay: 0.6 },
+  { label: 'Kafka · Databricks', top: '84%', left: '-2%', delay: 1.2 },
+  { label: 'Power BI', top: '18%', left: '88%', delay: 0.9 },
+  { label: 'Agents IA · n8n', top: '70%', left: '80%', delay: 0.3 },
 ]
 
 function RoleRotator() {

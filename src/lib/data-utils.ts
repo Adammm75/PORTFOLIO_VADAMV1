@@ -34,22 +34,27 @@ export async function getProjectCards(
   return Promise.all(
     projects.map(async (project) => {
       const source = project.data.image
-      const width = 900
-      const height = Math.round((width * source.height) / source.width)
+      let image: ProjectCard['image'] = null
 
-      const optimized = await getImage({
-        src: source,
-        width,
-        format: 'webp',
-        quality: 78,
-      })
+      // Projects without a screenshot fall back to a generated cover.
+      if (source) {
+        const width = 900
+        const height = Math.round((width * source.height) / source.width)
+        const optimized = await getImage({
+          src: source,
+          width,
+          format: 'webp',
+          quality: 78,
+        })
+        image = { src: optimized.src, width, height }
+      }
 
       return {
         id: project.id,
         name: project.data.name,
         description: project.data.description,
         tags: project.data.tags ?? [],
-        image: { src: optimized.src, width, height },
+        image,
         year: projectYear(project),
       }
     }),

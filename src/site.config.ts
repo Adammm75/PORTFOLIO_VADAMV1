@@ -1,8 +1,8 @@
 /**
  * Single source of truth for the deployed origin.
  *
- * ⚠️  À remplacer par ton domaine réel après déploiement — cette valeur
- * alimente le canonical, l'Open Graph, le sitemap, le flux RSS et les
- * données structurées. C'est le SEUL endroit à modifier.
+ * Alimente le canonical, l'Open Graph, le sitemap, le flux RSS et les données
+ * structurées. C'est le SEUL endroit à modifier le jour où un nom de domaine
+ * propre remplace l'URL Vercel.
  */
-export const SITE_URL = 'https://adam-mekkiou.netlify.app'
+export const SITE_URL = 'https://portfolio-vadamv-1.vercel.app'

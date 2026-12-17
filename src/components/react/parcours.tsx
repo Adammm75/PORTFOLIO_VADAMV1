@@ -1,5 +1,5 @@
 import { EASE } from '@/components/react/motion-primitives'
-import { DOCUMENTS } from '@/consts'
+import { CV_VARIANTS, DOCUMENTS } from '@/consts'
 import { parcours } from '@/data/parcours'
 import { cn } from '@/lib/utils'
 import { AnimatePresence, motion, useScroll, useSpring, MotionConfig } from 'framer-motion'
@@ -465,6 +465,24 @@ function ParcoursContent() {
           <FileText className="size-4" />
           {DOCUMENTS.recommendations.label}
         </a>
+      </div>
+
+      {/* The CV exists in four versions — a recruiter takes the matching one. */}
+      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 pl-8 sm:pl-12">
+        <span className="text-muted-foreground font-mono text-[0.65rem] tracking-[0.16em] uppercase">
+          CV par profil
+        </span>
+        {CV_VARIANTS.map((variant) => (
+          <a
+            key={variant.href}
+            href={variant.href}
+            download={variant.fileName}
+            data-cursor-label="PDF"
+            className="border-border text-muted-foreground hover:border-accent-line hover:text-foreground rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-300"
+          >
+            {variant.label}
+          </a>
+        ))}
       </div>
     </div>
   )
